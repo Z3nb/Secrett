@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Go On A Date With Me? 💜</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+-webkit-tap-highlight-color:transparent;
+}
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:15px;
+overflow:hidden;
+background:linear-gradient(135deg,#5b21b6,#7c3aed,#9333ea);
+}
+
+.hearts{
+position:fixed;
+inset:0;
+pointer-events:none;
+overflow:hidden;
+}
+
+.heart{
+position:absolute;
+font-size:20px;
+opacity:.35;
+animation:float 10s linear forwards;
+}
+
+@keyframes float{
+from{
+transform:translateY(110vh);
+}
+to{
+transform:translateY(-120px);
+}
+}
+
+.card{
+width:100%;
+max-width:420px;
+background:rgba(255,255,255,.12);
+backdrop-filter:blur(18px);
+border:1px solid rgba(255,255,255,.25);
+border-radius:28px;
+padding:24px;
+text-align:center;
+color:white;
+box-shadow:0 15px 40px rgba(0,0,0,.25);
+max-height:90vh;
+overflow-y:auto;
+}
+
+.page{
+display:none;
+}
+
+.page.active{
+display:block;
+animation:fade .4s ease;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(15px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.emoji{
+font-size:70px;
+margin-bottom:10px;
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+50%{
+transform:translateY(-8px);
+}
+}
+
+h1{
+font-size:1.8rem;
+margin-bottom:12px;
+}
+
+.subtitle{
+opacity:.9;
+line-height:1.6;
+margin-bottom:22px;
+}
+
+.buttons{
+position:relative;
+height:180px;
+width:100%;
+}
+
+button{
+border:none;
+border-radius:999px;
+padding:14px 26px;
+font-size:1rem;
+font-weight:600;
+cursor:pointer;
+transition:.25s;
+}
+
+.yes{
+position:absolute;
+left:35%;
+top:50%;
+transform:translate(-50%,-50%);
+background:white;
+color:#6d28d9;
+z-index:2;
+}
+
+.no{
+position:absolute;
+left:65%;
+top:50%;
+transform:translate(-50%,-50%);
+background:rgba(255,255,255,.18);
+color:white;
+}
+
+.date-picker{
+width:100%;
+padding:14px;
+border:none;
+border-radius:14px;
+font-size:1rem;
+margin-top:10px;
+}
+
+.next{
+width:100%;
+margin-top:20px;
+background:white;
+color:#6d28d9;
+}
+
+.food-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-top:20px;
+}
+
+.food{
+padding:16px;
+border-radius:18px;
+background:rgba(255,255,255,.12);
+border:2px solid transparent;
+cursor:pointer;
+transition:.25s;
+}
+
+.food.selected{
+border-color:white;
+background:rgba(255,255,255,.25);
+}
+
+.food .icon{
+font-size:34px;
+margin-bottom:8px;
+}
+
+.summary{
+margin-top:20px;
+background:rgba(255,255,255,.12);
+padding:16px;
+border-radius:18px;
+text-align:left;
+}
+
+.summary p{
+margin:10px 0;
+}
+
+.final-message{
+margin-top:18px;
+line-height:1.8;
+}
+
+.confetti{
+position:fixed;
+top:-20px;
+font-size:24px;
+animation:fall 4s linear forwards;
+pointer-events:none;
+}
+
+@keyframes fall{
+to{
+transform:translateY(120vh) rotate(720deg);
+}
+}
+
+@media(max-width:400px){
+
+h1{
+font-size:1.5rem;
+}
+
+.food-grid{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="card">
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+
+<div class="emoji">💜</div>
+
+<h1>Will You Go On A Date With Me?</h1>
+
+<p class="subtitle">
+I promise it'll be fun ✨
+</p>
+
+<div class="buttons">
+
+<button class="yes" id="yesBtn">
+Yes 💜
+</button>
+
+<button class="no" id="noBtn">
+No
+</button>
+
+</div>
+
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+
+<div class="emoji">📅</div>
+
+<h1>Choose A Date</h1>
+
+<p class="subtitle">
+Pick a day for our date 💜
+</p>
+
+<input type="date" class="date-picker" id="dateInput">
+
+<button class="next" id="dateNext">
+Continue
+</button>
+
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+
+<div class="emoji">🍽️</div>
+
+<h1>Choose Our Food</h1>
+
+<div class="food-grid">
+
+<div class="food"><div class="icon">🍕</div>Pizza</div>
+<div class="food"><div class="icon">🍔</div>Burger</div>
+<div class="food"><div class="icon">🍣</div>Sushi</div>
+<div class="food"><div class="icon">🍜</div>Ramen</div>
+<div class="food"><div class="icon">🍗</div>Chicken</div>
+<div class="food"><div class="icon">🧋</div>Milk Tea</div>
+
+</div>
+
+<button class="next" id="finishBtn">
+Finish 💜
+</button>
+
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+
+<div class="emoji">🎉</div>
+
+<h1>It's A Date!</h1>
+
+<div class="summary">
+<p><strong>Date:</strong> <span id="finalDate"></span></p>
+<p><strong>Food:</strong> <span id="finalFood"></span></p>
+</div>
+
+<div class="final-message">
+Thank you for saying yes 💜<br><br>
+I'm already excited to spend time with you and make amazing memories together ✨
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function showPage(id){
+document.querySelectorAll(".page").forEach(page=>{
+page.classList.remove("active");
+});
+document.getElementById(id).classList.add("active");
+}
+
+/* Floating Hearts */
+const hearts=document.getElementById("hearts");
+
+setInterval(()=>{
+
+const h=document.createElement("div");
+
+h.className="heart";
+h.innerHTML=["💜","💕","💖","✨"][Math.floor(Math.random()*4)];
+
+h.style.left=Math.random()*100+"vw";
+
+hearts.appendChild(h);
+
+setTimeout(()=>{
+h.remove();
+},10000);
+
+},500);
+
+/* No Button Movement */
+let scale=1;
+
+const yesBtn=document.getElementById("yesBtn");
+const noBtn=document.getElementById("noBtn");
+
+const positions=[
+"10%",
+"20%",
+"35%",
+"50%",
+"65%",
+"80%"
+];
+
+function moveNo(){
+
+noBtn.style.left=
+positions[Math.floor(Math.random()*positions.length)];
+
+scale=Math.min(scale+0.08,1.8);
+
+yesBtn.style.transform=
+`translate(-50%,-50%) scale(${scale})`;
+
+}
+
+noBtn.addEventListener("mouseover",moveNo);
+noBtn.addEventListener("touchstart",moveNo);
+noBtn.addEventListener("click",moveNo);
+
+/* Page Navigation */
+
+yesBtn.onclick=()=>{
+showPage("page2");
+};
+
+document.getElementById("dateNext").onclick=()=>{
+
+if(!document.getElementById("dateInput").value){
+alert("Choose a date first 💜");
+return;
+}
+
+showPage("page3");
+
+};
+
+let chosenFood="";
+
+document.querySelectorAll(".food").forEach(food=>{
+
+food.onclick=()=>{
+
+document.querySelectorAll(".food").forEach(f=>{
+f.classList.remove("selected");
+});
+
+food.classList.add("selected");
+
+chosenFood=food.innerText.trim();
+
+};
+
+});
+
+document.getElementById("finishBtn").onclick=()=>{
+
+if(chosenFood===""){
+alert("Choose a food first 💜");
+return;
+}
+
+document.getElementById("finalDate").textContent=
+document.getElementById("dateInput").value;
+
+document.getElementById("finalFood").textContent=
+chosenFood;
+
+showPage("page4");
+
+for(let i=0;i<70;i++){
+
+const c=document.createElement("div");
+
+c.className="confetti";
+
+c.innerHTML=
+["💜","💕","✨","🎉","💖"][Math.floor(Math.random()*5)];
+
+c.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(c);
+
+setTimeout(()=>{
+c.remove();
+},4000);
+
+}
+
+};
+
+</script>
+
+</body>
+</html>
